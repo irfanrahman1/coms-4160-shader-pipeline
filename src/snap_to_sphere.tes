@@ -27,8 +27,22 @@ void main()
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code 
-  pos_fs_in = interpolate(gl_TessCoord, pos_es_in[0], pos_es_in[1], pos_es_in[2]);
+  vec3 a = pos_es_in[0].xyz;
+  vec3 b = pos_es_in[1].xyz;
+  vec3 c = pos_es_in[2].xyz;
+  vec3 p = interpolate(gl_TessCoord, a, b, c);
+
+  sphere_fs_in = normalize(p);
+
+  mat4 M = model(is_moon, animation_seconds);
+
+  vec4 point = vec4(sphere_fs_in, 1.0);
+  view_pos_fs_in = view * M * point;
+  pos_fs_in = proj * view_pos_fs_in;
   gl_Position = pos_fs_in;
+
+  vec4 direction = vec4(sphere_fs_in, 0.0);
+  normal_fs_in = normalize((view * M * direction).xyz);
   /////////////////////////////////////////////////////////////////////////////
 }
 

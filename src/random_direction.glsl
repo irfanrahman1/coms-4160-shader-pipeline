@@ -10,6 +10,15 @@ vec3 random_direction( vec3 seed)
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code 
-  return vec3(1,0,0);
+  vec2 r = random2(seed);
+
+  float z = 2.0 * r.x - 1.0;
+  float angle = 2.0 * M_PI * r.y;
+  float radius = sqrt(1.0 - z * z);
+
+  float x = radius * cos(angle);
+  float y = radius * sin(angle);
+
+  return vec3(x, y, z);
   /////////////////////////////////////////////////////////////////////////////
 }

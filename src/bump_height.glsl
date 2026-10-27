@@ -10,6 +10,17 @@ float bump_height( bool is_moon, vec3 s)
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code 
-  return 0 ;
+  float big = improved_perlin_noise(4.0 * s);
+  float small = improved_perlin_noise(12.0 * s);
+
+  if(is_moon) {
+      return 0.08 * big + 0.04 * small;
+  }
+
+  float height = 0.05 * big + 0.02 * small;
+  if(height < 0.0) {
+      height = 0.0;
+  }
+  return height;
   /////////////////////////////////////////////////////////////////////////////
 }

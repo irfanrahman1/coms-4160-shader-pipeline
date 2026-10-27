@@ -18,7 +18,36 @@ out vec3 color;
 void main()
 {
   /////////////////////////////////////////////////////////////////////////////
-  // Replace with your code 
-  color = vec3(1,1,1);
+  // Replace with your code
+  // Part 1: noise (big blobs + small details)
+  vec3 pos = sphere_fs_in;
+  float noise = perlin_noise(4.0 * pos) + 0.5 * perlin_noise(10.0 * pos);
+
+  // Part 2: pick the color
+  vec3 kd;
+  if(is_moon) {
+      float shade = 0.5 + 0.4 * noise;
+      kd = vec3(shade, shade, shade);
+  }
+  else {
+      kd = vec3(0.1, 0.3, 0.8);          // ocean
+      if(noise > 0.1) {
+          kd = vec3(0.2, 0.6, 0.2);      // land
+      }
+      float height = pos.y + 0.15 * noise;
+      if(height > 0.85 || height < -0.85) {
+          kd = vec3(0.95, 0.95, 0.95);   // ice caps
+      }
+  }
+
+  // Part 3: light it (same light as lit.fs)
+  float angle = 2.0 * M_PI * animation_seconds / 8.0;
+  vec3 light_world = normalize(vec3(cos(angle), 1.0, sin(angle)));
+  vec3 l = normalize((view * vec4(light_world, 0.0)).xyz);
+  vec3 n = normalize(normal_fs_in);
+  vec3 v = normalize(-view_pos_fs_in.xyz);
+
+  vec3 ks = vec3(0.3, 0.3, 0.3);
+  color = blinn_phong(kd, kd, ks, 200.0, n, v, l);
   /////////////////////////////////////////////////////////////////////////////
 }

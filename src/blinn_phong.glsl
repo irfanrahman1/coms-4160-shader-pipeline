@@ -22,7 +22,26 @@ vec3 blinn_phong(
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code 
-  return vec3(1,1,1);
+  vec3 ambient = 0.1 * ka;
+
+  float n_dot_l = dot(n, l);
+  if(n_dot_l < 0.0) {
+      n_dot_l = 0.0;
+  }
+  vec3 diffuse = kd * n_dot_l;
+
+  vec3 v_plus_l = v + l;
+  float n_dot_h = 0.0;
+  if(length(v_plus_l) > 0.0) {
+      vec3 h = normalize(v_plus_l);
+      n_dot_h = dot(n, h);
+  }
+  if(n_dot_h < 0.0) {
+      n_dot_h = 0.0;
+  }
+  vec3 specular = ks * pow(n_dot_h, p);
+
+  return ambient + diffuse + specular;
   /////////////////////////////////////////////////////////////////////////////
 }
 

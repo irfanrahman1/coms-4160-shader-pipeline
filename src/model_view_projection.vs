@@ -25,6 +25,8 @@ void main()
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code 
-  pos_cs_in = vec4(pos_vs_in,1.0);
+  vec4 point = vec4(pos_vs_in, 1.0);
+  mat4 M = model(is_moon, animation_seconds);
+  pos_cs_in = proj * view * M * point;
   /////////////////////////////////////////////////////////////////////////////
 }
